@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vasanta Nrutyangan | Kathak Dance Academy</title>
+  <style>
+    /* Global Reset & Typography */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: #333;
+      background: #0f0c1b;
+      overflow-x: hidden;
+    }
+
+    /* Animated Gold/Maroon Gradient Background Effect */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 20%, rgba(139, 0, 0, 0.4), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.25), transparent 40%),
+                  #0a0813;
+      animation: pulseBg 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 12, 27, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .logo {
+      color: #D4AF37;
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #f3e5ab;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #D4AF37;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      color: #D4AF37;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #e0d6c3;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #8B0000, #D4AF37);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Section Structure */
+    section {
+      padding: 90px 8%;
+      color: #f3e5ab;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #D4AF37;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #8B0000;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* About Section */
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1 1 450px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #d1c7b7;
+    }
+
+    .about-image {
+      flex: 1 1 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Classes Section */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .class-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-8px);
+      border-color: #D4AF37;
+    }
+
+    .class-card h3 {
+      font-size: 1.5rem;
+      color: #D4AF37;
+      margin-bottom: 15px;
+    }
+
+    .class-card p {
+      line-height: 1.6;
+      color: #c4b9a9;
+      margin-bottom: 15px;
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      height: 220px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Contact Section */
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #D4AF37;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(0, 0, 0, 0.4);
+      color: #fff;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #D4AF37;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #07050d;
+      color: #8a8175;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Background Effect -->
+  <div class="bg-animation"></div>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="logo">Vasanta Nrutyangan</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#gallery">Classroom</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero">
+    <h1>Vasanta Nrutyangan</h1>
+    <p>Preserving and Nurturing the Graceful Tradition of Classical Kathak Dance</p>
+    <a href="#classes" class="btn">Explore Classes</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title">About Our Academy</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>At <strong>Vasanta Nrutyangan</strong>, we impart authentic Kathak dance training combining classical technique, rhythmic precision (Tatkar), and expressive storytelling (Abhinaya).</p>
+        <br>
+        <p>Our curriculum prepares students for certified examinations, stage performances, and deep artistic growth under dedicated gurus in a serene classroom atmosphere.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="Kathak Dance Performance">
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes Section -->
+  <section id="classes">
+    <h2 class="section-title">Our Batches</h2>
+    <div class="classes-grid">
+      <div class="class-card">
+        <h3>Beginner Batch</h3>
+        <p><strong>Focus:</strong> Basic footwork (Tatkar), hand gestures (Mudras), posture, and fundamental Teentaal rhythms.</p>
+        <p><strong>Schedule:</strong> Tue & Thu | 5:00 PM - 6:30 PM</p>
+      </div>
+      <div class="class-card">
+        <h3>Intermediate Batch</h3>
+        <p><strong>Focus:</strong> Complex Toda, Tukda, Chakkar (turns), and expressional Abhinaya compositions.</p>
+        <p><strong>Schedule:</strong> Wed & Fri | 5:30 PM - 7:00 PM</p>
+      </div>
+      <div class="class-card">
+        <h3>Advanced & Stage Batch</h3>
+        <p><strong>Focus:</strong> Stage choreography, live music coordination, and exam preparation (Prarambhik to Visharad).</p>
+        <p><strong>Schedule:</strong> Sat & Sun | 8:00 AM - 10:00 AM</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classroom Gallery Section -->
+  <section id="gallery">
+    <h2 class="section-title">Classroom Life</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80" alt="Dance Studio Floor">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=600&q=80" alt="Classical Expressions">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=600&q=80" alt="Kathak Practice">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Enroll or Inquire</h2>
+    <div class="contact-container">
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been submitted.');">
+        <div class="form-group">
+          <label for="name">Student Name</label>
+          <input type="text" id="name" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required placeholder="Enter contact number">
+        </div>
+        <div class="form-group">
+          <label for="batch">Interested Batch</label>
+          <input type="text" id="batch" placeholder="Beginner / Intermediate / Advanced">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Any prior experience or questions?"></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Submit Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; Vasanta Nrutyangan Kathak Dance Class. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
